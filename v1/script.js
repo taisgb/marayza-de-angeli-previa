@@ -68,7 +68,7 @@
       ['#metodo .method-copy > .eyebrow, #metodo .method-copy > h2, #metodo .method-copy > p:not(.eyebrow), #metodo .method-copy > .pill', 'motion-title', 55],
       ['#metodo .method-panel', '', 0],
       ['#metodo .method-points > span', 'motion-step', 90],
-      ['#sobre > img', 'motion-photo', 0],
+      ['#sobre .about-organic', '', 0],
       ['#sobre > div > .eyebrow, #sobre > div > h2, #sobre > div > p:not(.eyebrow), #sobre > div > .pill', 'motion-title', 55],
       ['#espaco .space-copy', '', 0],
       ['#espaco .space-photos > img', 'motion-photo', 110],
