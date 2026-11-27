@@ -329,3 +329,11 @@ header #menu{border-color:#f0c8d877;background:#ffffff08;color:#fff5f3}
 .hero{padding-top:118px}
 @media(max-width:1080px){header #menu{display:grid;place-items:center;min-height:44px;min-width:44px;padding:0}header nav{display:none;position:absolute;inset:100% 0 auto;margin:0;padding:12px var(--gutter) 20px;background:#422135f7;box-shadow:0 12px 32px #25121d30;gap:4px;white-space:normal}header nav.open{display:flex;flex-direction:column;align-items:stretch}header nav .pill{align-self:stretch;margin-top:8px}header nav>a:not(.pill){padding:8px 0;border-bottom:0}}
 @media(max-width:700px){header{min-height:64px;padding:8px var(--gutter);gap:12px}header .brand{gap:8px;font-size:clamp(19px,5.4vw,24px)}header .brand img{width:34px;height:34px;flex-basis:34px}header .brand small{font-size:9px;letter-spacing:.04em;margin-top:4px}.hero{padding-top:94px}}
+
+/* Sobre V1 — composição B: pétalas assimétricas atrás da silhueta real. */
+#sobre{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(28px,5vw,78px);align-items:center;background-color:#f2e2e7;background-image:radial-gradient(ellipse at 20% 26%,#fff9f3 0%,transparent 48%),linear-gradient(125deg,#ead2dc,#f5e8ec);padding-block:clamp(64px,7vw,110px)}
+#sobre .about-organic{margin:0;position:relative;isolation:isolate;width:100%;height:clamp(420px,42vw,580px);display:flex;align-items:flex-end;justify-content:center;overflow:visible;min-width:0}
+#sobre .about-petals{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible;pointer-events:none}
+#sobre .about-organic>img{position:relative;display:block;width:88%;height:100%;max-width:100%;object-fit:contain;object-position:center bottom;background:none;border-radius:0;outline:none;box-shadow:none;filter:drop-shadow(8px 12px 15px #54233e15);mask-image:linear-gradient(to bottom,#000 0%,#000 96%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 96%,transparent 100%)}
+#sobre>div{max-width:560px}
+@media(max-width:700px){#sobre{grid-template-columns:minmax(0,1fr);gap:24px;padding-block:58px}#sobre .about-organic{height:clamp(320px,105vw,460px);width:min(100%,480px);margin-inline:auto}#sobre .about-organic>img{width:94%}#sobre>div{max-width:none}}
