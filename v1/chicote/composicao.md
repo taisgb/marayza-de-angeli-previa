@@ -1,0 +1,3 @@
+# Composição V1
+
+Metáfora: pétala de lótus, arco e luz difusa. Hero em duas colunas, arco original, retrato em proporção preservada e fundo vinho com transição para rosé. Faixa SVG original preservada. Tratamentos: fotografia dominante à esquerda e três grupos editoriais à direita, em vez de seis cards iguais. Saúde pélvica: painel escuro, fotografia com modelo anatômico. Sobre: registro e retrato. Localização: mapa regional. FAQ e Instagram: redução de dúvidas. Contato: ação única de agendamento. Costuras por curva, continuidade cromática e contraste entre capítulos. CTA persistente no mobile; movimento da faixa pode ser pausado.
