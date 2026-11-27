@@ -12,6 +12,9 @@
     nav.querySelectorAll('a').forEach(a => a.addEventListener('click',close));
     document.addEventListener('keydown', e => { if(e.key==='Escape') close(); });
   }
+  const header = document.querySelector('header');
+  const syncHeader = () => header?.classList.toggle('scrolled', scrollY > 24);
+  syncHeader(); addEventListener('scroll', syncHeader, {passive:true});
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const rt = document.querySelector('#ribbonText');
   if (rt && !motion.matches) {
