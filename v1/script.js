@@ -3,10 +3,10 @@
   const menu = document.querySelector('#menu');
   const nav = document.querySelector('#nav');
   if (menu && nav) {
-    const close = () => { nav.classList.remove('open'); menu.setAttribute('aria-expanded','false'); };
+    const close = () => { nav.classList.remove('open'); menu.setAttribute('aria-expanded','false'); menu.setAttribute('aria-label','Abrir menu'); };
     menu.addEventListener('click', () => {
       const open = menu.getAttribute('aria-expanded') !== 'true';
-      menu.setAttribute('aria-expanded', String(open));
+      menu.setAttribute('aria-expanded', String(open)); menu.setAttribute('aria-label',open?'Fechar menu':'Abrir menu');
       nav.classList.toggle('open', open);
     });
     nav.querySelectorAll('a').forEach(a => a.addEventListener('click',close));
@@ -24,7 +24,8 @@
     measure.setAttribute('xml:space','preserve');
     measure.textContent = phrase;
     svg.append(measure);
-    let width = 0, offset = 0, previous = null, frame = 0, inView = true;
+    let width = 0, offset = 0, previous = null, frame = 0, inView = true, paused = false;
+    const pauseButton = document.querySelector('.ribbon-pause');
     const measureWidth = () => {
       const style = getComputedStyle(parent);
       ['font-family','font-size','font-weight','letter-spacing'].forEach(p => measure.style.setProperty(p,style.getPropertyValue(p)));
@@ -35,7 +36,7 @@
     };
     const tick = (now) => {
       frame = 0;
-      if (motion.matches || document.hidden || !inView) { previous = null; return; }
+      if (motion.matches || paused || document.hidden || !inView) { previous = null; return; }
       if(previous !== null) offset = (offset + Math.min(now - previous,64) * .055) % width;
       previous = now;
       rt.setAttribute('startOffset', String(-offset));
@@ -45,8 +46,9 @@
       if (frame) cancelAnimationFrame(frame);
       frame = 0; previous = null;
       if (motion.matches) { rt.setAttribute('startOffset','0'); return; }
-      if (!document.hidden && inView) frame = requestAnimationFrame(tick);
+      if (!paused && !document.hidden && inView) frame = requestAnimationFrame(tick);
     };
+    pauseButton?.addEventListener('click', () => { paused = !paused; pauseButton.setAttribute('aria-pressed', String(paused)); pauseButton.setAttribute('aria-label', paused ? 'Retomar animação da faixa' : 'Pausar animação da faixa'); pauseButton.querySelector('span').textContent = paused ? '▶' : 'Ⅱ'; sync(); });
     measureWidth(); sync();
     if(document.fonts) document.fonts.ready.then(measureWidth).catch(()=>{});
     document.addEventListener('visibilitychange',sync);
@@ -59,7 +61,7 @@
   if (!motion.matches && 'IntersectionObserver' in window) {
     const groups = [
       ['#cuidados > .eyebrow, #cuidados > h2, #cuidados > p:not(.eyebrow)', 'motion-title', 55],
-      ['.services article', '', 75],
+      ['.service-editorial article', '', 55],
       ['#metodo .method-copy > .eyebrow, #metodo .method-copy > h2, #metodo .method-copy > p:not(.eyebrow), #metodo .method-copy > .pill', 'motion-title', 55],
       ['#metodo .method-panel', '', 0],
       ['#metodo .method-points > span', 'motion-step', 90],
